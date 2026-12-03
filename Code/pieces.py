@@ -506,3 +506,67 @@ class KingChecker(Checkers):
                     (1, 1)
                     ]
         self.attackDir = self.directions.copy()
+class Prince(Pawn):
+    def __init__(self, color, startPos, board):
+        super().__init__(color, startPos, board)
+        self.pointVal = 3
+    def move(self, newPos):
+        movePos, taken = super().move(newPos)
+        if taken is not None:
+            self.promotion()
+        return movePos, taken
+    def promotion(self, choice: str):
+        choices = {
+            "bishop": Bishop,
+            "knight": Knight,
+            "rook": Rook,
+        }
+        if choice not in choices:
+            raise ValueError(f"Invalid promotion choice: {choice}")
+        newPiece = choices[choice](self.color, self.position, self.board) #due to our init we will automatically replace our pawn
+        return newPiece
+class HorseQueen(Queen):
+    def __init__(self, color, startPos, board):
+        super().__init__(color, startPos, board)
+        self.pointVal = 14
+        self.knightDirections = [(-2, -1), (-2, 1), #up 2
+                            (-1, -2), (-1, 2), #up 1
+                            (1, -2), (1, 2), #down 1
+                            (2, -1), (2, 1)] #down 2
+        self.directions.extend(self.knightDirections)
+        self.attackDir = self.directions.copy()
+    def get_valid_moves(self):
+        validMoves = set()
+        row, col = self.getPos()
+        for dr, dc in self.directions:
+            r, c = row + dr, col + dc
+            isKnightMove = (dr, dc) in self.knightDirections
+            while(0 <= r < self.board.getRow() and 0 <= c < self.board.getCol()):
+                piece = self.board.getPiece((r,c))
+                if piece is None:
+                    validMoves.add((r,c))
+                else:
+                    if piece.getColor() != self.getColor() and piece.capturable():
+                        validMoves.add((r,c))
+                    break
+                if isKnightMove:
+                    break
+                r += dr
+                c += dc
+        for move in validMoves.copy():
+            if self.does_move_leave_king_in_check(move):
+                validMoves.remove(move)
+        return validMoves
+    def get_attack_squares(self): #used because in example of a pinned bishop, it can still block spaces of opposing king
+        attacked = set()
+        row, col = self.position
+        for dr, dc in self.attackDir:
+            r, c = row + dr, col + dc
+            isKnightMove = (dr, dc) in self.knightDirections
+            while (0 <= r < self.board.getRow() and 0 <= c < self.board.getCol()):
+                attacked.add((r, c))
+                if self.board.getPiece((r, c)) is not None or isKnightMove: #stop at first occupied square regardless of color owner (stops sliding on knight moves)
+                    break
+                r += dr
+                c += dc
+        return attacked
