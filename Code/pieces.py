@@ -570,3 +570,31 @@ class HorseQueen(Queen):
                 r += dr
                 c += dc
         return attacked
+
+class ImmortalSnail(Queen):
+    def __init__(self, color, startPos, board):
+        super().__init__(color, startPos, board)
+        self.sliding = False
+        self.pointVal = 4
+
+    def get_valid_moves(self): 
+        validMoves = set()
+        row, col = self.getPos()
+        for dr, dc in self.directions:
+            r, c = row + dr, col + dc
+            while(0 <= r < self.board.getRow() and 0 <= c < self.board.getCol()):
+                piece = self.board.getPiece((r,c))
+                if piece is None:
+                    validMoves.add((r,c))
+                else:
+                    if piece.getColor() != self.getColor() and piece.capturable() and isinstance(piece, King):
+                        validMoves.add((r,c))
+                    break
+                if not self.sliding:
+                    break
+                r += dr
+                c += dc
+        for move in validMoves.copy():
+            if self.does_move_leave_king_in_check(move):
+                validMoves.remove(move)
+        return validMoves
