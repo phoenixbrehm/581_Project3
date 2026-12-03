@@ -40,7 +40,7 @@ def load_pieces():
 
     imgs = {}
     for piece in pieces:
-        img = pygame.image.load(str(icon_path) + "\\" + piece + "." + file_type).convert_alpha()    #convert image to pygame
+        img = pygame.image.load(str(icon_path / (piece + "." + file_type))).convert_alpha()    #convert image to pygame
         imgs[piece] = pygame.transform.scale(img, (PIECE_SIZE, PIECE_SIZE))   #make it the correct size
 
     return imgs
