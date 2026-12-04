@@ -42,6 +42,9 @@ class Piece:
             self.position = newPos
             oldPiece = self.board.board[newPos[0]][newPos[1]]
             self.board.board[newPos[0]][newPos[1]] = self
+            if isinstance(oldPiece, TrojanHorse):
+                oldPiece.on_captured(self, newPos)
+                return newPos, None
             return newPos, oldPiece
         return -1, None
         #return new position
@@ -598,3 +601,14 @@ class ImmortalSnail(Queen):
             if self.does_move_leave_king_in_check(move):
                 validMoves.remove(move)
         return validMoves
+
+class TrojanHorse(Knight):
+    def __init__(self, color, startPos, board):
+        super().__init__(color, startPos, board)
+        self.pointVal = 3
+    def on_captured(self, capturer, pos):
+        cap_row, cap_col = capturer.getPos()
+        if (0 <= cap_row < self.board.getRow() and 0 <= cap_col < self.board.getCol() and self.board.getPiece((cap_row, cap_col)) is capturer):
+            self.board.board[cap_row][cap_col] = None
+        p = Pawn(self.color, pos, self.board)
+        p.firstMove = False
