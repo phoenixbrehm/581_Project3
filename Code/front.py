@@ -1,6 +1,6 @@
 import pygame
 from pathlib import Path
-from pieces import Pawn, Checkers
+from pieces import Pawn, Checkers, Prince
 
 #Consts
 SQUARE = 80
@@ -101,6 +101,8 @@ def draw_highlights(screen, board, selected, moves, state):
 def status_text(board, state, promoting=None, jumping=None):
     turn = board.get_turn().capitalize()
     if promoting is not None:
+        if isinstance(promoting, Prince):
+            return f"{turn}: promote with R, B or N"
         return f"{turn}: promote with Q, R, B or N"
     if jumping is not None:
         return f"{turn}: keep jumping, or right-click to stop"
@@ -171,7 +173,10 @@ def game(board):
 
             elif event.type == pygame.KEYDOWN and promoting is not None and event.key in PROMOTION_KEYS:
                 #Pawn promotion: Q, R, B or N
-                promoting.promotion(PROMOTION_KEYS[event.key])
+                choice = PROMOTION_KEYS[event.key]
+                if isinstance(promoting, Prince) and choice == "queen":
+                    continue
+                promoting.promotion(choice)
                 end_turn()
 
             elif event.type == pygame.MOUSEBUTTONDOWN and not game_over and promoting is None and jumping is not None:
