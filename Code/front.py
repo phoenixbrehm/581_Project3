@@ -35,7 +35,7 @@ def make_board(board):
 
 def load_pieces():
     icon_path = Path(__file__).resolve().parent / "icons"   #where the pictures are located
-    pieces = ["pawn_white", "pawn_black", "rook_white", "rook_black", "knight_white", "knight_black", "bishop_white", "bishop_black", "queen_white", "queen_black", "king_white", "king_black", "checkers_white", "checkers_black", "kingchecker_white", "kingchecker_black", "wall_white", "wall_black"]     #list of all current implemented pieces
+    pieces = ["pawn_white", "pawn_black", "rook_white", "rook_black", "knight_white", "knight_black", "bishop_white", "bishop_black", "queen_white", "queen_black", "king_white", "king_black", "checkers_white", "checkers_black", "kingchecker_white", "kingchecker_black", "wall_white", "wall_black", "horsequeen_black", "horsequeen_white", "immortalsnail_black", "immortalsnail_white", "prince_black", "prince_white", "trojanhorse_black", "trojanhorse_white"]     #list of all current implemented pieces
     file_type = "png"
 
     imgs = {}
