@@ -23,7 +23,7 @@ SLOT_W = 90
 GHOST_ALPHA = 140
 HOME_COLOR = (80, 160, 80, 90)          # tint on squares the player may place on
 PALETTE_Y = MARGIN + SQUARE * 8         # the bottom margin strip
-DONE_RECT = pygame.Rect(SCREEN_SIZE[0] - MARGIN - 100, PALETTE_Y + 8, 100, 44)
+DONE_RECT = pygame.Rect(SCREEN_SIZE[0] - MARGIN + 8, PALETTE_Y - 50, 100, 44)
 
 
 def palette_rect(i):
