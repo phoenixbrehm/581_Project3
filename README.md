@@ -14,7 +14,7 @@ After pygame or pygame-ce has been installed, feel free to run main.py on your c
 | :---: | :---: | :---: |
 | Carson Schraad | Co-Scrum Master | CarsonSchraad |
 | Collin Tullis | UI/UX Designer | monrester |
-| Ethan Cook | Quality Assurance | EthansCookin |
+| Ethan Cook | Texture Designer | EthansCookin |
 | Ethan Le | Configuration (Version Control) Manager | 27EthanL |
 | Kristoffer Roy Comahig | Technical Writer & Quality Assurance | KrisC341 |
 | Maha Jornaz | Project Manager | Maha-Jor |
