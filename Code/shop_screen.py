@@ -5,7 +5,20 @@ from front import (make_board, load_pieces, draw_pieces, pos_to_sqr, sqr_to_pos,
                    SQUARE, MARGIN, PIECE_SIZE, BOARD_ORGIN, SCREEN_SIZE, FPS, SELECT_COLOR, TEXT_COLOR)
 
 # skeleton shop UI
-SHOP_PIECES = [King, Pawn, Knight, Bishop, Rook, Queen]
+SHOP_PIECES = [
+    King, 
+    Pawn, 
+    Knight, 
+    Bishop, 
+    Rook, 
+    Queen,
+    Wall,
+    Checkers,
+    Prince,
+    HorseQueen,
+    ImmortalSnail,
+    TrojanHorse
+    ]
 SLOT_W = 90
 GHOST_ALPHA = 140
 HOME_COLOR = (80, 160, 80, 90)          # tint on squares the player may place on

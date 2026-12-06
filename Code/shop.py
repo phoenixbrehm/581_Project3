@@ -2,7 +2,19 @@ import random
 from pieces import *
 
 # global variable definitions, feel free to edit
-PIECE_COST = {Pawn: 1, Rook: 5, Knight: 3, Bishop: 3, Queen: 9}
+PIECE_COST = {
+    Pawn: 1, 
+    Rook: 5, 
+    Knight: 3, 
+    Bishop: 3, 
+    Queen: 9,
+    Wall: 2,
+    Checkers: 2,
+    Prince: 7,
+    HorseQueen: 8,
+    ImmortalSnail: 4,
+    TrojanHorse: 6
+    }
 BUDGET_MIN, BUDGET_MAX = 8, 39
 RANKS = 2 
 
