@@ -1,1 +1,3 @@
 Maha Jornaz used ChatGPT version GPT-5.6 Luna to assist with the printBoard function in board.py.
+
+Carson Schraad used Claude Code model Sonnet 5.5 to assist in debugging shop.py.
