@@ -1,8 +1,8 @@
 """
     In board.py, the boared is stored as a 2D grid of pieces. The attributes are as follows: the number of rows on the board, the number of columns on the board, the grid structure where none represents an empty space, the player's turn represents as "black" or "white", and the number of the current turn which starts at 1. 
-    Author - Phoenix Brehm
+    Author - Maha Jornaz, Ethan Le, and Phoenix Brehm
     Created - 10/28/26
-    Last Updated - 12/3/26
+    Last Updated - 11/18/26
 """
 
 class Board:
