@@ -1,0 +1,7 @@
+Carson Schraad: Shop implementation and gamestate helper methods 4 hrs
+Collin Tullis: UI creation 5 hrs
+Ethan Cook: Sprite creation 4 hrs
+Ethan Le: Turn structure 2 hrs
+Kristoffer Roy Comahig: Documentation and bug testing 7 hrs
+Maha Jornaz: Board creation 4 hrs
+Phoenix Brehm: Piece creation and custom piece implementation 6 hrs
